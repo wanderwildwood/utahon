@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListLayoutInfo
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -374,6 +375,12 @@ fun SongScreen(store: Store, id: String, place: Place?, onBack: () -> Unit, onEd
     }
 }
 
+/**
+ * The index of the sheet's last real row (its "foot" spacer). PagedColumn ends every list in a blank
+ * tail item, which is not a row, so it is one past this; auto scroll and the step must never land on it.
+ */
+private val LazyListLayoutInfo.lastRow: Int get() = (totalItemsCount - 2).coerceAtLeast(0)
+
 /** Twelve semitones up is the same chords again, so the count runs from eleven down to eleven up. */
 private fun wrap(semitones: Int): Int = if (semitones > 11 || semitones < -11) 0 else semitones
 
@@ -385,7 +392,7 @@ private fun wrap(semitones: Int): Int = if (semitones > 11 || semitones < -11) 0
 private suspend fun LazyListState.stepOn(): Boolean {
     val info = layoutInfo
     val height = info.viewportSize.height - info.afterContentPadding
-    val last = info.totalItemsCount - 1
+    val last = info.lastRow
     val rows = info.visibleItemsInfo
     if (rows.isEmpty()) return false
     if (rows.any { it.index == last && it.offset + it.size <= height }) return false
@@ -404,7 +411,7 @@ private suspend fun LazyListState.stepOn(): Boolean {
 private suspend fun LazyListState.lineOn(): Boolean {
     val info = layoutInfo
     val height = info.viewportSize.height - info.afterContentPadding
-    val last = info.totalItemsCount - 1
+    val last = info.lastRow
     val rows = info.visibleItemsInfo
     if (rows.isEmpty()) return false
     if (rows.any { it.index == last && it.offset + it.size <= height }) return false
@@ -438,7 +445,7 @@ private suspend fun LazyListState.stepBack(): Boolean {
 private fun LazyListState.stepsLeft(): Int {
     val info = layoutInfo
     val height = info.viewportSize.height - info.afterContentPadding
-    val last = info.totalItemsCount - 1
+    val last = info.lastRow
     val whole = info.visibleItemsInfo.filter { it.index <= last && it.offset >= 0 && it.offset + it.size <= height }
     val shown = whole.lastOrNull()?.index ?: return 0
     val each = stride(whole.size)
