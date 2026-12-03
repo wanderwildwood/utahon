@@ -143,6 +143,7 @@ fun SongScreen(store: Store, id: String, place: Place?, onBack: () -> Unit, onEd
         }
     }
     val tuner = remember { Elsewhere.hasTuner(context) }
+    var getTuner by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     val lines = remember(song.text) { Sheet.read(song.text) }
@@ -221,7 +222,11 @@ fun SongScreen(store: Store, id: String, place: Place?, onBack: () -> Unit, onEd
                     navigationIcon = { BarButton(Icons.Back, stringResource(R.string.cd_back), onBack) },
                     actions = {
                         // Tuning is the natural move before playing; Back out of Tuner returns here.
-                        if (tuner) BarButton(TunerIcon.Fork, stringResource(R.string.open_tuner)) { Elsewhere.tuner(context) }
+                        // Shown without Tuner too, to offer it; asked at the press, so one just
+                        // installed is opened.
+                        BarButton(TunerIcon.Fork, stringResource(R.string.open_tuner)) {
+                            if (Elsewhere.hasTuner(context)) Elsewhere.tuner(context) else getTuner = true
+                        }
                         BarButton(Icons.Edit, stringResource(R.string.cd_edit), onEdit)
                         BarButton(Icons.More, stringResource(R.string.cd_more)) { more = true }
                     },
@@ -369,6 +374,7 @@ fun SongScreen(store: Store, id: String, place: Place?, onBack: () -> Unit, onEd
             chord = it
         })
     }
+    if (getTuner) GetTunerDialog(onDismiss = { getTuner = false })
     if (more) {
         MoreDialog(store, setlists, song, lines, onDismiss = { more = false }, onDeleted = {
             more = false

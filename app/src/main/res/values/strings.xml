@@ -121,6 +121,9 @@
     <string name="nothing_takes_text">No app on this phone takes text.</string>
     <string name="open_tuner">Open Tuner</string>
     <string name="no_tuner">Tuner is not on this phone.</string>
+    <string name="get_tuner_title">Tuner</string>
+    <string name="get_tuner_text">Tuner isn\'t on this phone. It tunes by ear and keeps the beat; free, from the same maker.</string>
+    <string name="get_tuner">Get Tuner</string>
 
     <!-- ============================================================ -->
     <!-- Setlists -->
