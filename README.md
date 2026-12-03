@@ -49,7 +49,7 @@ design system. It installs on any device with Android 11 or later.
 - **Setlists.** Songs in the order they are played, on the third tab. A song opened from a
   setlist ends with the way on to the next one.
 - **The screen stays on** while a song is open (a setting), since both hands are busy.
-- **Tuner** opens from a song's ⋮, and from the tuning line of a song in a tuning of its own,
+- **Tuner** opens from the tuning fork on a song's top bar, and from the tuning line of a song in a tuning of its own,
   when [Tuner](https://github.com/wanderwildwood/onsa) is on the phone.
 - **Search** over titles, artists and words.
 - **Dark mode** in Settings: white on black, for a dim room. It also follows the phone's dark

@@ -220,6 +220,8 @@ fun SongScreen(store: Store, id: String, place: Place?, onBack: () -> Unit, onEd
                     title = {},
                     navigationIcon = { BarButton(Icons.Back, stringResource(R.string.cd_back), onBack) },
                     actions = {
+                        // Tuning is the natural move before playing; Back out of Tuner returns here.
+                        if (tuner) BarButton(TunerIcon.Fork, stringResource(R.string.open_tuner)) { Elsewhere.tuner(context) }
                         BarButton(Icons.Edit, stringResource(R.string.cd_edit), onEdit)
                         BarButton(Icons.More, stringResource(R.string.cd_more)) { more = true }
                     },
@@ -368,7 +370,7 @@ fun SongScreen(store: Store, id: String, place: Place?, onBack: () -> Unit, onEd
         })
     }
     if (more) {
-        MoreDialog(store, setlists, song, lines, tuner, onDismiss = { more = false }, onDeleted = {
+        MoreDialog(store, setlists, song, lines, onDismiss = { more = false }, onDeleted = {
             more = false
             onBack()
         })
@@ -699,7 +701,7 @@ fun instrumentName(instrument: Instrument): Int = when (instrument) {
  * it. The delete asks in its own face.
  */
 @Composable
-private fun MoreDialog(store: Store, setlists: Setlists, song: Song, lines: List<SheetLine>, tuner: Boolean, onDismiss: () -> Unit, onDeleted: () -> Unit) {
+private fun MoreDialog(store: Store, setlists: Setlists, song: Song, lines: List<SheetLine>, onDismiss: () -> Unit, onDeleted: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var picking by remember { mutableStateOf(false) }
@@ -737,12 +739,6 @@ private fun MoreDialog(store: Store, setlists: Setlists, song: Song, lines: List
                 if (Elsewhere.pageAddress(song.url) != null) {
                     WideButton(stringResource(R.string.open_page)) {
                         Elsewhere.page(context, song.url)
-                        onDismiss()
-                    }
-                }
-                if (tuner) {
-                    WideButton(stringResource(R.string.open_tuner)) {
-                        Elsewhere.tuner(context)
                         onDismiss()
                     }
                 }
