@@ -19,7 +19,7 @@ android {
         minSdk = 30
         targetSdk = 31
         versionCode = 18
-        versionName = "0.1.17"
+        versionName = "0.1.18"
 
         ndk {
             // The Kompakt is arm64. The emulator an x86_64 debug build is tried on is added
