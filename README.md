@@ -15,10 +15,9 @@ design system. It installs on any device with Android 11 or later.
 ## What it does
 
 - **Saves a song from its page.** Share a song's page to Songbook from the browser (or press +
-  and paste its address) and it keeps the sheet: the title, who it is by, the capo and tuning
-  where the page gives them, and the chords over the words. It reads the sheet a chord site's
-  page carries as data, or failing that a block of preformatted text with chords in it, which
-  is how most chord sites set a sheet. A page with neither opens
+  and paste its address) and it keeps the sheet: the page's title and the chords over the
+  words. It reads the page's block of preformatted text with chords in it, which is how most
+  chord sites set a sheet. A page without one opens
   the form with its name and address filled in, for the sheet to be pasted. Several addresses
   pasted or shared at once are read one after another, and a list says what became of each.
 - **Typed or pasted in by hand.** Chords go on a line of their own over the words they belong
