@@ -4,6 +4,9 @@
     <!-- To read a song's page whose address was shared here or typed in, and, once the reader
          has signed in to one, to sync with their own Nextcloud. For nothing else. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- KeepRunning: long work goes on after the app is left. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <queries>
         <!-- Home, whose dark mode switch this app follows when Home is installed, and whose
@@ -70,6 +73,7 @@
                  saved songbook comes in through Settings, which picks it. -->
         </activity>
 
+        <service android:name=".KeepRunning" android:exported="false" />
     </application>
 
 </manifest>

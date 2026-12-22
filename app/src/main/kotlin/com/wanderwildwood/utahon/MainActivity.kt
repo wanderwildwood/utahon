@@ -1,5 +1,7 @@
 package com.wanderwildwood.utahon
 
+import kotlinx.coroutines.MainScope
+import com.wanderwildwood.utahon.importer.Batch
 import com.wanderwildwood.utahon.ui.DarkSelection
 import android.content.Intent
 import android.net.Uri
@@ -34,6 +36,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Only an open song turns with the phone; it says when it opens and closes.
+        if (!keeping) {
+            keeping = true
+            KeepRunning.whileBusy(this, MainScope(), Batch.busy)
+        }
         turner.set(false)
         Hands.turning = { on -> turner.set(on) }
         if (savedInstanceState == null) incoming.value = incomingFrom(intent)
@@ -64,6 +70,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
+        if (!isChangingConfigurations) Cloud.get(this).onLeave()
         stopFollowingHome()
         stopFollowingHome = {}
         super.onStop()
@@ -130,5 +137,10 @@ class MainActivity : ComponentActivity() {
             }
             else -> null
         }
+    }
+
+    private companion object {
+        /** Once for the life of the app, however often its window is made. */
+        var keeping = false
     }
 }

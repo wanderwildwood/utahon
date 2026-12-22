@@ -1,5 +1,7 @@
 package com.wanderwildwood.utahon.importer
 
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.Flow
 import com.wanderwildwood.utahon.data.Store
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -28,6 +30,9 @@ object Batch {
 
     private val _items = MutableStateFlow<List<Item>>(emptyList())
     val items: StateFlow<List<Item>> = _items
+
+    /** Whether any address is still to be read. */
+    val busy: Flow<Boolean> = _items.map { all -> all.any { it.state == State.WAITING || it.state == State.READING } }
 
     /** Whether a list is still being read. */
     val running: Boolean get() = job?.isActive == true
