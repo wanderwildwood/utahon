@@ -22,10 +22,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -35,10 +45,6 @@ import com.wanderwildwood.utahon.R
 import com.wanderwildwood.utahon.data.Place
 import com.wanderwildwood.utahon.data.Setlists
 import com.wanderwildwood.utahon.data.Store
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 
 /**
  * One setlist: its songs in the order they are played. A song pressed opens with the way on to
@@ -154,10 +160,10 @@ fun SetlistScreen(store: Store, id: String, onBack: () -> Unit, onOpen: (String,
                                 setlists.change(id) { l -> if (on) l.copy(songs = l.songs + song.id) else l.copy(songs = l.songs.filterNot { it == song.id }) }
                             }
                             Row(
-                                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { toggle(!inList) }.padding(vertical = 2.dp),
+                                Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { role = Role.Checkbox; toggleableState = ToggleableState(inList) }.clickable { toggle(!inList) }.padding(vertical = 2.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                com.mudita.mmd.components.checkbox.CheckboxMMD(checked = inList, onCheckedChange = toggle)
+                                com.mudita.mmd.components.checkbox.CheckboxMMD(checked = inList, onCheckedChange = toggle, modifier = Modifier.clearAndSetSemantics {})
                                 Spacer(Modifier.width(8.dp))
                                 Column(Modifier.weight(1f)) {
                                     TextMMD(text = song.title.ifBlank { stringResource(R.string.untitled) }, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
