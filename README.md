@@ -15,9 +15,10 @@ design system. It installs on any device with Android 11 or later.
 ## What it does
 
 - **Saves a song from its page.** Share a song's page to Songbook from the browser (or press +
-  and paste its address) and it keeps the sheet: the page's title and the chords over the
-  words. It reads the page's block of preformatted text with chords in it, which is how most
-  chord sites set a sheet. A page without one opens
+  and paste its address) and it keeps the sheet: the title, who it is by, the capo and tuning
+  where the page gives them, and the chords over the words. It looks through everything the page
+  holds, set as preformatted text, carried as data or laid out line by line, for the part that
+  reads as chords or tablature, so it is not tied to any one site. A page without one opens
   the form with its name and address filled in, for the sheet to be pasted. Several addresses
   pasted or shared at once are read one after another, and a list says what became of each.
 - **Typed or pasted in by hand.** Chords go on a line of their own over the words they belong
@@ -29,9 +30,9 @@ design system. It installs on any device with Android 11 or later.
   sentence does; every chord stays over its syllable. Tablature is set in a typewriter face, and
   a system too wide for the screen is cut into pieces, every string at the same place.
 - **Press a chord to see it.** A chord box shows where the fingers go, with other ways to play
-  it where there are any, for guitar, ukulele or mandolin (Settings). The common guitar chords
+  it where there are any, for guitar, ukulele, mandolin or five-string banjo (Settings). The common guitar chords
   are the shapes a chord chart prints; the rest are worked out from the notes of the chord.
-  A sheet that says it is for the ukulele or the mandolin gets that instrument's boxes.
+  A sheet that says it is for the ukulele, the mandolin or the banjo gets that instrument's boxes.
 - **Chords in this song** lists every chord the song uses, with its box.
 - **Transpose.** The − and + under the title move every chord a semitone, the ones named in a
   sentence ("Repeat C and G") with the rest, and the song stays where you left it. Flats or sharps are chosen to suit the key it lands in.
@@ -59,6 +60,12 @@ design system. It installs on any device with Android 11 or later.
   chords over words. A single song can be saved as a ChordPro file, which most songbook
   programs read, or sent as text; both in the key it is shown in.
 
+- **A chord book.** The Chords tab: pick a note and see twenty kinds of chord on it, each with its
+  box, for guitar, ukulele, mandolin or five-string banjo. Pressing one shows the other ways to play it, the same
+  box that opens when a chord is pressed in a song.
+- **On paper.** Print, in a song's menu, lays the song out for the sheet in the printer, in the
+  key it is shown in: chords in bold over their syllables, tablature kept whole. The phone's
+  print screen also saves it as a PDF.
 - **Sync with your own Nextcloud**, if you sign in to one (Settings → Nextcloud). Each song is
   one ChordPro file there, in a folder for its artist, so the songs are on any other device signed in to it and
   open in other songbook programs, and a song put in the folder by hand comes here. It is off

@@ -3,23 +3,28 @@ package com.wanderwildwood.utahon.music
 /**
  * An instrument a chord can be fingered on: its open strings as MIDI notes, in the order a chord
  * box draws them, left to right. [bassFirst] is true where the lowest string sounding should be
- * the chord's root (a guitar); a ukulele's fourth string is tuned high, so there it is not.
+ * the chord's root (a guitar); a ukulele's fourth string is tuned high, so there it is not. With a [drone] the first string is a banjo's short fifth: it
+ * begins partway up the neck, so it rings open where its note is in the chord and is left out where not.
  */
-enum class Instrument(val id: String, val strings: List<Int>, val bassFirst: Boolean, val mayMute: Int) {
+enum class Instrument(val id: String, val strings: List<Int>, val bassFirst: Boolean, val mayMute: Int, val drone: Boolean = false) {
     GUITAR("guitar", listOf(40, 45, 50, 55, 59, 64), bassFirst = true, mayMute = 2),
     UKULELE("ukulele", listOf(67, 60, 64, 69), bassFirst = false, mayMute = 0),
-    MANDOLIN("mandolin", listOf(55, 62, 69, 76), bassFirst = false, mayMute = 0);
+    MANDOLIN("mandolin", listOf(55, 62, 69, 76), bassFirst = false, mayMute = 0),
+
+    /** Five strings, in open G: g D G B D. */
+    BANJO("banjo", listOf(67, 50, 55, 59, 62), bassFirst = false, mayMute = 1, drone = true);
 
     companion object {
         fun of(id: String?): Instrument = entries.firstOrNull { it.id == id } ?: GUITAR
 
         /**
          * The instrument a song's chord boxes are drawn for: a sheet that says it is for the
-         * ukulele or the mandolin gets its own, whatever the setting; any other follows [chosen].
+         * ukulele, the mandolin or the banjo gets its own, whatever the setting; any other follows [chosen].
          */
         fun forKind(kind: String, chosen: Instrument): Instrument = when {
             kind.contains("ukulele", ignoreCase = true) -> UKULELE
             kind.contains("mandolin", ignoreCase = true) -> MANDOLIN
+            kind.contains("banjo", ignoreCase = true) -> BANJO
             else -> chosen
         }
     }
@@ -89,7 +94,7 @@ object Voicings {
         val n = instrument.strings.size
         val out = HashMap<Voicing, Double>()
         // A power chord is two notes, played on the low strings with the high ones left silent.
-        val top = if (instrument.mayMute > 0 && tones.all.size <= 2) 3 else 0
+        val top = if (instrument.bassFirst && tones.all.size <= 2) 3 else 0
 
         for (base in 1..12) {
             // What each string may do in this position: stay silent (the low strings only), ring
@@ -98,7 +103,7 @@ object Voicings {
                 val list = ArrayList<Int>()
                 if (s < instrument.mayMute || s >= n - top) list += -1
                 if ((instrument.strings[s]) % 12 in allowed) list += 0
-                for (f in base..base + 3) if ((instrument.strings[s] + f) % 12 in allowed) list += f
+                if (s > 0 || !instrument.drone) for (f in base..base + 3) if ((instrument.strings[s] + f) % 12 in allowed) list += f
                 list
             }
             if (choices.any { it.isEmpty() }) continue

@@ -29,10 +29,10 @@ class Prefs private constructor(context: Context) {
         _turn.value = on
     }
 
-    /** The tab the list was last on (songs, artists, setlists), so it opens where it was left. */
+    /** The tab the list was last on (songs, artists, setlists, chords), so it opens where it was left. */
     var tab: Int
-        get() = prefs.getInt("tab", 0).coerceIn(0, 2)
-        set(value) = prefs.edit().putInt("tab", value.coerceIn(0, 2)).apply()
+        get() = prefs.getInt("tab", 0).coerceIn(0, 3)
+        set(value) = prefs.edit().putInt("tab", value.coerceIn(0, 3)).apply()
 
     fun setInstrument(i: Instrument) {
         prefs.edit().putString("instrument", i.id).apply()

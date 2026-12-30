@@ -635,7 +635,7 @@ internal fun sungPlaces(pieces: List<SungPiece>, width: Int, space: Int, between
 
 /** Where the fingers go for one chord, and another way to play it where there is one. */
 @Composable
-private fun ChordDialog(chord: Chord, instrument: Instrument, onDismiss: () -> Unit) {
+internal fun ChordDialog(chord: Chord, instrument: Instrument, onDismiss: () -> Unit) {
     val ways = remember(chord, instrument) { Voicings.of(chord, instrument) }
     var at by remember(chord, instrument) { mutableStateOf(0) }
     EInkDialog(onDismiss = onDismiss) {
@@ -674,20 +674,7 @@ private fun ChordsDialog(chords: List<Chord>, instrument: Instrument, onDismiss:
         PagedColumn(modifier = Modifier.heightIn(max = 400.dp)) {
             rows.forEachIndexed { i, pair ->
                 item(key = "r$i") {
-                    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-                        for (c in pair) {
-                            val way = remember(c, instrument) { Voicings.of(c, instrument, limit = 1).firstOrNull() }
-                            Column(
-                                Modifier.weight(1f).clickable { onPick(c) },
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                            ) {
-                                TextMMD(text = c.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
-                                if (way != null) ChordBox(way, way.toString(), width = 104.dp)
-                                else Spacer(Modifier.height(104.dp))
-                            }
-                        }
-                        if (pair.size == 1) Spacer(Modifier.weight(1f))
-                    }
+                    ChordPair(pair, instrument, onPick)
                 }
             }
         }
@@ -696,15 +683,35 @@ private fun ChordsDialog(chords: List<Chord>, instrument: Instrument, onDismiss:
     }
 }
 
+/** Two chords side by side, each its name over its box; a press picks one. */
+@Composable
+internal fun ChordPair(pair: List<Chord>, instrument: Instrument, onPick: (Chord) -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+        for (c in pair) {
+            val way = remember(c, instrument) { Voicings.of(c, instrument, limit = 1).firstOrNull() }
+            Column(
+                Modifier.weight(1f).clickable { onPick(c) },
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                TextMMD(text = c.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                if (way != null) ChordBox(way, way.toString(), width = 104.dp)
+                else Spacer(Modifier.height(104.dp))
+            }
+        }
+        if (pair.size == 1) Spacer(Modifier.weight(1f))
+    }
+}
+
 fun instrumentName(instrument: Instrument): Int = when (instrument) {
     Instrument.GUITAR -> R.string.instrument_guitar
     Instrument.UKULELE -> R.string.instrument_ukulele
     Instrument.MANDOLIN -> R.string.instrument_mandolin
+    Instrument.BANJO -> R.string.instrument_banjo
 }
 
 /**
- * What else can be done with a song: send it as words or keep it as a ChordPro file (both in
- * the key it is shown in), put it in a setlist, open the page it came from or Tuner, or delete
+ * What else can be done with a song: send it as words, keep it as a ChordPro file or print it (all
+ * in the key it is shown in), put it in a setlist, open the page it came from or Tuner, or delete
  * it. The delete asks in its own face.
  */
 @Composable
@@ -742,6 +749,13 @@ private fun MoreDialog(store: Store, setlists: Setlists, song: Song, lines: List
                     onDismiss()
                 }
                 WideButton(stringResource(R.string.save_file)) { save.launch(fileName(song.title) + ".cho") }
+                if (remember { canPrint(context) }) {
+                    val title = song.title.ifBlank { stringResource(R.string.untitled) }
+                    WideButton(stringResource(R.string.print)) {
+                        if (!printSong(context, song, title, lines)) Elsewhere.say(context, R.string.print_failed)
+                        onDismiss()
+                    }
+                }
                 WideButton(stringResource(R.string.setlist_add_to)) { picking = true }
                 if (Elsewhere.pageAddress(song.url) != null) {
                     WideButton(stringResource(R.string.open_page)) {

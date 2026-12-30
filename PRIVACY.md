@@ -42,7 +42,8 @@ When Home is installed, the app reads Home's dark mode switch, a yes or no, so i
 dark with the rest of the phone, and sends Home nothing.
 
 It hands something to another app only when you press for it: a song as text or a file to where
-you send it, the page a song came from to your browser. The About dialog's llama opens a web
+you send it, a song you print to the phone's own print screen (and from there to the printer or
+file you pick), the page a song came from to your browser. The About dialog's llama opens a web
 address in your browser, and only when you press it.
 
 ## Permissions

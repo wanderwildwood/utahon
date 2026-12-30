@@ -110,9 +110,12 @@
     <string name="instrument_guitar">Guitar</string>
     <string name="instrument_ukulele">Ukulele</string>
     <string name="instrument_mandolin">Mandolin</string>
+    <string name="instrument_banjo">Banjo</string>
 
     <string name="share_text">Send as text</string>
     <string name="save_file">Save as a ChordPro file</string>
+    <string name="print">Print</string>
+    <string name="print_failed">Printing could not start.</string>
     <string name="open_page">Open its page</string>
     <string name="delete">Delete</string>
     <string name="delete_armed">Delete — tap again</string>
@@ -129,6 +132,8 @@
     <!-- Setlists -->
 
     <string name="tab_songs">Songs</string>
+    <!-- The chord book: every chord on a note, with its fingering -->
+    <string name="tab_chords">Chords</string>
     <string name="tab_artists">Artists</string>
     <!-- The folder for songs that name no artist -->
     <string name="artist_none">No artist</string>
@@ -259,7 +264,7 @@
     <string name="about_title">Songbook %1$s</string>
     <string name="about_what">Chords, words and tab kept on this phone, to play from without a connection. It goes online to read a song\'s page you send it, keeping the sheet and nothing else, and to sync with your own Nextcloud if you sign in to one.</string>
     <string name="about_privacy_head">Privacy</string>
-    <string name="about_privacy">Your songs stay on this phone. The app collects nothing about you and has no ads or analytics. It goes online only to read a song\'s page whose address you sent it: one page, no pictures or scripts, only over https, saying plainly that it is this app; and, once you sign in to your own Nextcloud, to sync your songs with it. Until then a sheet you type, paste or share here never leaves the phone. The Nextcloud app password is kept on the phone, sealed with a key that cannot leave it; you can revoke it from the server. Files you save go only where you choose to save them. \"Feed the llamas\" in About opens a donation page (square.link) in your browser, only when you press it. The app sends nothing there; if you give, the payment is handled on that page by Square, not by this app.</string>
+    <string name="about_privacy">Your songs stay on this phone. The app collects nothing about you and has no ads or analytics. It goes online only to read a song\'s page whose address you sent it: one page, no pictures or scripts, only over https, saying plainly that it is this app; and, once you sign in to your own Nextcloud, to sync your songs with it. Until then a sheet you type, paste or share here never leaves the phone. The Nextcloud app password is kept on the phone, sealed with a key that cannot leave it; you can revoke it from the server. Files you save go only where you choose to save them. Print hands the one song to the phone\'s own print screen, and from there it goes to the printer or file you pick. \"Feed the llamas\" in About opens a donation page (square.link) in your browser, only when you press it. The app sends nothing there; if you give, the payment is handled on that page by Square, not by this app.</string>
     <string name="about_terms_head">Terms</string>
     <string name="about_terms">This app is free software under the GNU General Public License, version 3 only. It comes with no warranty: use it at your own risk. A song\'s page is saved for your own use only; the song stays its writers\', and the sheet whoever wrote it out. A donation through \"Feed the llamas\" is voluntary and unlocks nothing: the app is the same with or without one.</string>
     <string name="about_no_browser_address">No browser is installed. The address is %1$s.</string>

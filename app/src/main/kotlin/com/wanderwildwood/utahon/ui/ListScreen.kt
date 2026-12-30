@@ -102,7 +102,7 @@ fun ListScreen(
     var askLink by remember { mutableStateOf(false) }
     val shown = remember(all, query, searching) { if (searching) matching(all, query) else all }
 
-    // Back from Artists or Setlists goes to Songs; only Back from Songs leaves the app. On this
+    // Back from any other tab goes to Songs; only Back from Songs leaves the app. On this
     // panel the launcher would otherwise be under the next tap.
     androidx.activity.compose.BackHandler(enabled = tab != 0) {
         tab = 0
@@ -121,8 +121,10 @@ fun ListScreen(
                             if (!searching) query = ""
                         }
                     }
-                    BarButton(Icons.Add, stringResource(if (tab == TAB_SETLISTS) R.string.setlist_new else R.string.cd_add)) {
-                        if (tab == TAB_SETLISTS) naming = true else adding = true
+                    if (tab != TAB_CHORDS) {
+                        BarButton(Icons.Add, stringResource(if (tab == TAB_SETLISTS) R.string.setlist_new else R.string.cd_add)) {
+                            if (tab == TAB_SETLISTS) naming = true else adding = true
+                        }
                     }
                     BarButton(Icons.Settings, stringResource(R.string.cd_settings), onSettings)
                 },
@@ -131,7 +133,7 @@ fun ListScreen(
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             StoneTabs(
-                labels = listOf(stringResource(R.string.tab_songs), stringResource(R.string.tab_artists), stringResource(R.string.tab_setlists)),
+                labels = listOf(stringResource(R.string.tab_songs), stringResource(R.string.tab_artists), stringResource(R.string.tab_setlists), stringResource(R.string.tab_chords)),
                 selected = tab,
                 onSelect = {
                     tab = it
@@ -167,6 +169,10 @@ fun ListScreen(
                         }
                     }
                 }
+                return@Column
+            }
+            if (tab == TAB_CHORDS) {
+                ChordBookTab(prefs)
                 return@Column
             }
             if (tab == TAB_SETLISTS) {
@@ -442,6 +448,7 @@ fun ReadingPage(url: String, failed: Int?, onRetry: () -> Unit, onTypeIn: () -> 
 
 private const val TAB_ARTISTS = 1
 private const val TAB_SETLISTS = 2
+private const val TAB_CHORDS = 3
 
 private val byName = java.text.Collator.getInstance().apply { strength = java.text.Collator.PRIMARY }
 

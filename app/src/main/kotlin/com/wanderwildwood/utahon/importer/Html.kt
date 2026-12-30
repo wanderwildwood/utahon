@@ -37,16 +37,31 @@ object Html {
         var s = text
         repeat(passes) {
             if (!s.contains('&')) return s
-            s = ENTITY.replace(s) { m ->
-                val e = m.groupValues[1]
-                when {
-                    e.startsWith("#x") || e.startsWith("#X") -> e.substring(2).toIntOrNull(16)?.let(::codePoint) ?: m.value
-                    e.startsWith("#") -> e.substring(1).toIntOrNull()?.let(::codePoint) ?: m.value
-                    else -> NAMED[e] ?: NAMED[e.lowercase()] ?: m.value
-                }
+            val out = StringBuilder(s.length)
+            var at = 0
+            ENTITY.each(s) { m ->
+                val e = m.group(1)!!
+                out.append(s, at, m.start()).append(
+                    when {
+                        e.startsWith("#x") || e.startsWith("#X") -> e.substring(2).toIntOrNull(16)?.let(::codePoint)
+                        e.startsWith("#") -> e.substring(1).toIntOrNull()?.let(::codePoint)
+                        else -> NAMED[e] ?: NAMED[e.lowercase()]
+                    } ?: m.group(),
+                )
+                at = m.end()
             }
+            s = out.append(s, at, s.length).toString()
         }
         return s
+    }
+
+    /**
+     * Every match in [text], found by one matcher. Kotlin's findAll and replace make a new one for
+     * each match, and on Android each copies the whole text: on a page of thousands, half a minute.
+     */
+    internal inline fun Regex.each(text: String, found: (java.util.regex.Matcher) -> Unit) {
+        val m = toPattern().matcher(text)
+        while (m.find()) found(m)
     }
 
     private fun codePoint(c: Int): String? =
@@ -85,6 +100,15 @@ object Html {
                 if (t.isNotEmpty()) return t
             }
         }
-        return TITLE.find(html)?.let { tidy(decode(it.groupValues[1].replace(TAG, " "))) }.orEmpty()
+        return titleTag(html)
+    }
+
+    /** What stands in the page's `<title>`. */
+    fun titleTag(html: String): String = TITLE.find(html)?.let { tidy(decode(it.groupValues[1].replace(TAG, " "))) }.orEmpty()
+
+    /** The page without what its reader never sees: comments, scripts and styles, and its head. */
+    fun shown(html: String): String {
+        val body = html.indexOf("<body", ignoreCase = true).coerceAtLeast(0)
+        return html.substring(body).replace(COMMENT, " ").replace(INVISIBLE, " ")
     }
 }

@@ -29,7 +29,7 @@ object Reader {
 
     /** What a page's HTML gives, without fetching anything: the part the tests can reach. */
     fun fromHtml(html: String, url: String): Result {
-        SongPage.preformatted(html, url)?.let { return Result.Found(it) }
+        SongPage.find(html, url)?.let { return Result.Found(it) }
         val title = Html.title(html)
         if (isChallenge(title, html)) return Result.Failed(403)
         return Result.NoSong(title)
