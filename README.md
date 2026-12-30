@@ -10,7 +10,7 @@ design system. It installs on any device with Android 11 or later.
 | | |
 |---|---|
 | ![The songs, by title](screenshots/1-songs.png) | ![A song, its chords over the words](screenshots/2-song.png) |
-| ![A chord box for F on the guitar](screenshots/3-chord.png) | ![The Artists tab, a folder for each artist](screenshots/4-artists.png) |
+| ![A chord pressed in the song: F on the banjo](screenshots/3-chord.png) | ![The chord book, set to the banjo](screenshots/4-chords.png) |
 
 ## What it does
 
