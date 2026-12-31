@@ -4,6 +4,7 @@ import android.content.res.Configuration
 import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -683,22 +684,29 @@ private fun ChordsDialog(chords: List<Chord>, instrument: Instrument, onDismiss:
     }
 }
 
-/** Two chords side by side, each its name over its box; a press picks one. */
+/** Two chords side by side, each its name over its box [width] wide (less where half the row is narrower); a press picks one. */
 @Composable
-internal fun ChordPair(pair: List<Chord>, instrument: Instrument, onPick: (Chord) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-        for (c in pair) {
-            val way = remember(c, instrument) { Voicings.of(c, instrument, limit = 1).firstOrNull() }
-            Column(
-                Modifier.weight(1f).clickable { onPick(c) },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                TextMMD(text = c.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
-                if (way != null) ChordBox(way, way.toString(), width = 104.dp)
-                else Spacer(Modifier.height(104.dp))
+internal fun ChordPair(pair: List<Chord>, instrument: Instrument, onPick: (Chord) -> Unit, width: Dp = 104.dp) {
+    BoxWithConstraints(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+        val boxWidth = minOf(width, maxWidth / 2)
+        Row(Modifier.fillMaxWidth()) {
+            for (c in pair) {
+                val way = remember(c, instrument) { Voicings.of(c, instrument, limit = 1).firstOrNull() }
+                Column(
+                    Modifier.weight(1f).clickable { onPick(c) },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    TextMMD(
+                        text = c.name,
+                        style = if (width > 104.dp) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    if (way != null) ChordBox(way, way.toString(), width = boxWidth)
+                    else Spacer(Modifier.height(boxWidth))
+                }
             }
+            if (pair.size == 1) Spacer(Modifier.weight(1f))
         }
-        if (pair.size == 1) Spacer(Modifier.weight(1f))
     }
 }
 

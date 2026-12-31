@@ -134,6 +134,13 @@
     <string name="tab_songs">Songs</string>
     <!-- The chord book: every chord on a note, with its fingering -->
     <string name="tab_chords">Chords</string>
+    <!-- On the two pickers at the top of the chord book: %1$s is the instrument or the note chosen -->
+    <string name="chords_picker">%1$s ▾</string>
+    <string name="chords_instrument">Instrument</string>
+    <string name="chords_note">Note</string>
+    <!-- What a screen reader says for those two pickers -->
+    <string name="chords_instrument_said">Instrument: %1$s</string>
+    <string name="chords_note_said">Note: %1$s</string>
     <string name="tab_artists">Artists</string>
     <!-- The folder for songs that name no artist -->
     <string name="artist_none">No artist</string>
