@@ -169,6 +169,8 @@
 
     <string name="edit_song">Edit song</string>
     <string name="save">Save</string>
+    <string name="edit_details">Capo, tuning, length, source</string>
+    <string name="edit_details_title">Song details</string>
     <string name="discard_armed">Leave — tap again</string>
     <string name="field_title">Title</string>
     <string name="field_title_needed">A song needs a title.</string>
