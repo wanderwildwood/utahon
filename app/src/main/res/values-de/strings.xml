@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Songbook</string>
+    <!-- Under the app's icon in the share sheet -->
+    <string name="share_label">Lied speichern</string>
+
+    <!-- Read aloud by a screen reader -->
+    <string name="cd_back">Zurück</string>
+    <string name="cd_about">Über</string>
+    <string name="cd_settings">Einstellungen</string>
+    <string name="cd_search">Suchen</string>
+    <string name="cd_add">Neues Lied</string>
+    <string name="cd_edit">Bearbeiten</string>
+    <string name="cd_more">Mehr</string>
+    <string name="cd_discard">Verlassen ohne zu speichern</string>
+
+    <!-- ============================================================ -->
+    <!-- The list -->
+
+    <string name="list_empty">Noch keine Lieder. Teile die Seite eines Lieds aus dem Browser hierher, oder tippe auf +, um ihre Adresse einzugeben oder eines einzutippen.</string>
+    <string name="search_hint">Titel, Interpret oder Text</string>
+    <string name="search_none">Kein Lied passt dazu.</string>
+    <string name="untitled">Ohne Titel</string>
+
+    <string name="new_song">Neues Lied</string>
+    <string name="new_from_link">Über die Adresse einer Seite</string>
+    <string name="new_type_in">Eintippen oder einfügen</string>
+    <string name="new_share_hint">Die Seite eines Lieds oder im Browser markierte Akkorde und Texte lassen sich auch hierher teilen.</string>
+    <string name="link_title">Adresse der Seite des Lieds</string>
+    <string name="link_several">Mehrere Adressen, eine pro Zeile, werden nacheinander gelesen.</string>
+    <string name="batch_title">Lieder werden gespeichert</string>
+    <string name="batch_waiting">Wartet auf seinen Platz</string>
+    <string name="batch_reading">Seite wird gelesen…</string>
+    <string name="batch_saved">Gespeichert</string>
+    <string name="batch_no_song">Keine Akkorde oder Tabulatur auf dieser Seite, die diese App lesen kann</string>
+    <string name="batch_unreachable">Die Seite war nicht erreichbar</string>
+    <!-- %1$d is the web server's answer, such as 403 or 404 -->
+    <string name="batch_failed">Die Seite gibt die Seite nicht heraus (Antwort %1$d)</string>
+    <string name="link_wrong">Das ist keine Webadresse.</string>
+    <string name="link_read">Seite lesen</string>
+    <string name="cancel">Abbrechen</string>
+
+    <!-- ============================================================ -->
+    <!-- Reading a page -->
+
+    <string name="reading_title">Lied wird gespeichert</string>
+    <!-- %1$s is the site, as example.com -->
+    <string name="reading">Die Seite auf %1$s wird gelesen.</string>
+    <string name="read_failed_offline">%1$s war nicht erreichbar. Ist das Telefon online?</string>
+    <!-- %2$d is the web server's answer, such as 403 or 404 -->
+    <string name="read_failed_code">%1$s gibt die Seite nicht heraus (Antwort %2$d).</string>
+    <string name="read_refused">Die Seite antwortete mit %1$d: Sie lässt Apps ihre Seiten nicht lesen. Öffne das Lied im Browser, kopiere Akkorde und Text und füge sie ein.</string>
+    <string name="read_needs_https">%1$s antwortet nur über einfaches http, das Songbook nicht verwendet. Tippe das Lied stattdessen ein oder füge es ein.</string>
+    <string name="try_again">Erneut versuchen</string>
+    <string name="type_it_in">Eintippen oder einfügen</string>
+    <string name="no_song_on_page">Diese Seite hat keine Akkorde oder Tabulatur, die diese App lesen kann. Name und Adresse stehen unten; das Blatt kann eingetippt oder eingefügt werden.</string>
+    <string name="shared_draft_note">Ein Entwurf aus dem geteilten Text. Gib ihm einen Titel, korrigiere was nicht stimmt und tippe dann auf Speichern.</string>
+    <string name="already_saved">Dieses Lied ist bereits gespeichert.</string>
+    <!-- Asked before anything another app hands in is acted on -->
+    <string name="incoming_link">Das Lied auf der Seite unter %1$s lesen?</string>
+    <plurals name="incoming_links">
+        <item quantity="one">Das Lied auf der %1$d Seite im Geteilten lesen?</item>
+        <item quantity="other">Die Lieder auf den %1$d Seiten im Geteilten lesen?</item>
+    </plurals>
+    <string name="incoming_text">Ein neues Lied aus dem geteilten Text beginnen?</string>
+    <string name="incoming_file">Die Lieder aus dieser Datei übernehmen? Ein bereits vorhandenes Lied aus demselben Liederbuch wird durch die Kopie aus der Datei ersetzt.</string>
+    <string name="incoming_read">Lesen</string>
+    <string name="incoming_start">Beginnen</string>
+    <string name="incoming_bring_in">Übernehmen</string>
+
+    <!-- ============================================================ -->
+    <!-- A song -->
+
+    <!-- %1$d is the fret the capo goes on -->
+    <string name="capo_fret">Kapodaster %1$d</string>
+    <!-- %1$s is the strings, low to high, as D A D G B E -->
+    <string name="tuning_is">Stimmung %1$s</string>
+    <!-- %1$s is a key, as Am -->
+    <string name="key_is">Tonart %1$s</string>
+    <string name="key_as_written">Akkorde wie geschrieben</string>
+    <!-- The same, for a song that is tablature with no chords -->
+    <string name="key_tab_as_written">Tabulatur wie geschrieben</string>
+    <plurals name="key_up">
+        <item quantity="one">%1$d Halbton höher</item>
+        <item quantity="other">%1$d Halbtöne höher</item>
+    </plurals>
+    <plurals name="key_down">
+        <item quantity="one">%1$d Halbton tiefer</item>
+        <item quantity="other">%1$d Halbtöne tiefer</item>
+    </plurals>
+
+    <!-- What a screen reader says for the − and + either side of the key -->
+    <string name="cd_key_down">Tonart einen Halbton tiefer</string>
+    <string name="cd_key_up">Tonart einen Halbton höher</string>
+    <!-- %1$s is how far the chords were moved ("Up 2 semitones"), %2$s the key the song is now in -->
+    <string name="key_moved_to">%1$s · Tonart %2$s</string>
+    <!-- On the sheet, above the first tablature, when the chords were moved and the tablature could not be -->
+    <string name="tab_as_written">Die Tabulatur wird wie geschrieben angezeigt: Sie passt in dieser Tonart nicht auf den Hals.</string>
+
+    <string name="scroll_start">Auto-Scrollen</string>
+    <string name="scroll_stop">Stopp</string>
+    <!-- How fast the auto scroll goes, 1 (slowest) to 9 -->
+    <string name="scroll_speed">Geschwindigkeit %1$d</string>
+
+    <string name="chords_button">Akkorde</string>
+    <string name="chords_title">Akkorde in diesem Lied</string>
+    <!-- %1$d is which fingering is shown, %2$d how many there are -->
+    <string name="chord_another">Andere Griffweise (%1$d von %2$d)</string>
+    <string name="chord_no_shape">Für diesen Akkord wurde keine Griffweise gefunden.</string>
+    <string name="instrument_guitar">Gitarre</string>
+    <string name="instrument_ukulele">Ukulele</string>
+    <string name="instrument_mandolin">Mandoline</string>
+    <string name="instrument_banjo">Banjo</string>
+
+    <string name="share_text">Als Text senden</string>
+    <string name="save_file">Als ChordPro-Datei speichern</string>
+    <string name="print">Drucken</string>
+    <string name="print_failed">Der Druck konnte nicht gestartet werden.</string>
+    <string name="open_page">Seite öffnen</string>
+    <string name="delete">Löschen</string>
+    <string name="delete_armed">Löschen — noch einmal tippen</string>
+    <string name="saved_to_file">Gespeichert.</string>
+    <string name="save_failed">Diese Datei konnte nicht geschrieben werden.</string>
+    <string name="nothing_takes_text">Keine App auf diesem Telefon nimmt Text an.</string>
+    <string name="open_tuner">Tuner öffnen</string>
+    <string name="no_tuner">Tuner ist nicht auf diesem Telefon.</string>
+    <string name="get_tuner_title">Tuner</string>
+    <string name="get_tuner_text">Tuner ist nicht auf diesem Telefon. Er stimmt nach Gehör und hält den Takt; kostenlos, von derselben Entwicklerin.</string>
+    <string name="get_tuner">Tuner holen</string>
+
+    <!-- ============================================================ -->
+    <!-- Setlists -->
+
+    <string name="tab_songs">Lieder</string>
+    <!-- The chord book: every chord on a note, with its fingering -->
+    <string name="tab_chords">Akkorde</string>
+    <string name="tab_artists">Interpreten</string>
+    <!-- The folder for songs that name no artist -->
+    <string name="artist_none">Ohne Interpret</string>
+    <string name="tab_setlists">Setlists</string>
+    <string name="setlists_empty">Noch keine Setlists. Eine Setlist sind Lieder in der Reihenfolge, in der du sie spielst; tippe auf +, um eine anzulegen.</string>
+    <string name="setlist_new">Neue Setlist</string>
+    <string name="setlist_name">Name</string>
+    <string name="setlist_make">Anlegen</string>
+    <string name="setlist_empty">Noch keine Lieder in dieser Setlist. Tippe auf den Stift, um welche hinzuzufügen.</string>
+    <string name="setlist_add_songs">Lieder hinzufügen</string>
+    <string name="setlist_no_songs">Es gibt noch keine Lieder im Liederbuch.</string>
+    <string name="setlist_rename">Umbenennen</string>
+    <string name="setlist_done">Fertig</string>
+    <string name="setlist_up">Hoch</string>
+    <string name="setlist_down">Runter</string>
+    <string name="setlist_take_out">Entfernen</string>
+    <string name="setlist_delete">Diese Setlist löschen</string>
+    <string name="setlist_delete_armed">Diese Setlist löschen — ihre Lieder bleiben; noch einmal tippen</string>
+    <string name="setlist_add_to">Zu einer Setlist hinzufügen</string>
+    <string name="setlist_added">Hinzugefügt.</string>
+    <!-- At the foot of a song opened from a setlist. %1$s is the next song's title -->
+    <string name="setlist_next">Weiter: %1$s</string>
+
+    <!-- ============================================================ -->
+    <!-- Typing in -->
+
+    <string name="edit_song">Lied bearbeiten</string>
+    <string name="save">Speichern</string>
+    <string name="discard_armed">Verlassen — noch einmal tippen</string>
+    <string name="field_title">Titel</string>
+    <string name="field_title_needed">Ein Lied braucht einen Titel.</string>
+    <string name="field_artist">Interpret</string>
+    <string name="field_text">Akkorde und Text oder Tabulatur</string>
+    <string name="field_text_note">Setze Akkorde in eine eigene Zeile über den Text, zu dem sie gehören. Eine Zeile in eckigen Klammern wie [Refrain] benennt einen Teil. Ein ChordPro-Blatt kann unverändert eingefügt werden.</string>
+    <!-- Under the sheet box in the editor, when a line runs past its edge: move the box toward the lines' start or end -->
+    <string name="edit_left">Links</string>
+    <string name="edit_right">Rechts</string>
+    <string name="field_capo">Kapodaster auf Bund</string>
+    <string name="field_tuning">Stimmung</string>
+    <string name="field_url">Woher es stammt</string>
+    <string name="field_length">Länge des Lieds</string>
+    <string name="field_length_note">Mit einer Länge richtet sich das Auto-Scrollen so ein, dass es das Ende erreicht, wenn das Lied zu Ende ist.</string>
+
+    <!-- ============================================================ -->
+    <!-- Settings -->
+
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_boxes">Akkorddiagramme für</string>
+    <string name="settings_size">Größe des Blatts</string>
+    <string name="size_small">Klein</string>
+    <string name="size_medium">Mittel</string>
+    <string name="size_large">Groß</string>
+    <string name="settings_stay_on">Bildschirm eingeschaltet lassen, solange ein Lied offen ist</string>
+    <string name="settings_turn">Ein offenes Lied mit dem Telefon quer drehen</string>
+    <string name="settings_files">Dateien</string>
+    <string name="export_all">Alle Lieder in eine Datei speichern</string>
+    <plurals name="song_count">
+        <item quantity="one">%1$d Lied</item>
+        <item quantity="other">%1$d Lieder</item>
+    </plurals>
+    <string name="import_file">Lieder aus einer Datei übernehmen</string>
+    <string name="import_file_note">Ein von hier gespeichertes Liederbuch, eine ChordPro-Datei oder ein schlichtes Blatt mit Akkorden über dem Text. Ein bereits vorhandenes Lied wird durch seine Kopie ersetzt.</string>
+    <string name="import_none">Keine Lieder in dieser Datei.</string>
+    <plurals name="imported">
+        <item quantity="one">%1$d Lied übernommen.</item>
+        <item quantity="other">%1$d Lieder übernommen.</item>
+    </plurals>
+
+    <!-- ============================================================ -->
+    <!-- Nextcloud -->
+
+    <string name="cloud_title">Nextcloud</string>
+    <string name="cloud_off">Aus. Die Lieder bleiben auf diesem Telefon.</string>
+    <string name="cloud_explain">Bewahre deine Lieder sowohl hier als auch in deiner eigenen Nextcloud auf, je eine ChordPro-Datei, sodass sie auf jedem anderen Gerät, das damit angemeldet ist, verfügbar sind und sich in anderen Liederbuch-Programmen öffnen lassen. Nichts geht irgendwohin, bevor du dich anmeldest.</string>
+    <string name="cloud_server">Serveradresse</string>
+    <string name="cloud_sign_in">Anmelden</string>
+    <string name="cloud_browser">Stattdessen mit dem Browser anmelden</string>
+    <string name="cloud_fill_all">Gib die Serveradresse, deinen Anmeldenamen und ein App-Passwort ein.</string>
+    <string name="cloud_server_first">Gib zuerst die Serveradresse ein.</string>
+    <string name="cloud_browser_lost">Der Server hat nicht mehr geantwortet, während auf den Browser gewartet wurde. Gib stattdessen oben ein App-Passwort ein.</string>
+    <string name="cloud_user">Anmeldename</string>
+    <string name="cloud_app_password">App-Passwort</string>
+    <string name="cloud_app_password_note">Erstelle eines in Nextcloud unter Persönliche Einstellungen, Sicherheit, Geräte und Sitzungen.</string>
+    <string name="cloud_waiting">Schließe die Anmeldung im Browser ab; hier wird darauf gewartet.</string>
+    <string name="cloud_no_browser">Auf diesem Telefon gibt es keinen Browser. Gib stattdessen oben ein App-Passwort ein.</string>
+    <string name="cloud_needs_https">Songbook meldet sich nur bei einem Server über https an. Verwende eine Adresse, die mit https:// beginnt, oder tippe nur den Namen ein.</string>
+    <string name="cloud_unreachable">Dieser Server war nicht erreichbar.</string>
+    <string name="cloud_refused">Der Server hat diesen Anmeldenamen und dieses Passwort nicht angenommen.</string>
+    <string name="cloud_account">Angemeldet als</string>
+    <!-- %1$s is the login name, %2$s the server, as cloud.example.org -->
+    <string name="cloud_signed_in">%1$s auf %2$s</string>
+    <string name="cloud_sync_now">Jetzt synchronisieren</string>
+    <string name="cloud_syncing">Synchronisiere…</string>
+    <string name="pull_syncing">Synchronisiere…</string>
+    <string name="pull_up_to_date">Aktuell</string>
+    <string name="pull_unreachable">Die Nextcloud war nicht erreichbar. Die Lieder hier sind die Kopien dieses Telefons.</string>
+    <string name="pull_refused">Die Nextcloud hat dieses Telefon nicht hereingelassen. Melde dich in den Einstellungen erneut an.</string>
+    <string name="pull_failed">Die Synchronisierung hat nicht geklappt.</string>
+    <string name="cloud_never">Noch nicht synchronisiert.</string>
+    <!-- %1$s is a date and time -->
+    <string name="cloud_last">Zuletzt synchronisiert %1$s</string>
+    <string name="cloud_failed_unreachable">Der Server war beim letzten Mal nicht erreichbar. Es wird erneut versucht, wenn die App geöffnet wird, und nach der nächsten Änderung.</string>
+    <string name="cloud_failed_refused">Der Server hat dieses Telefon nicht hereingelassen. Wurde sein App-Passwort widerrufen? Melde dich ab und erneut an.</string>
+    <string name="cloud_failed">Die letzte Synchronisierung hat nicht geklappt. Es wird erneut versucht, wenn die App geöffnet wird, und nach der nächsten Änderung.</string>
+    <string name="cloud_folder">Ordner</string>
+    <string name="cloud_folder_note">Der Ordner in deinen Nextcloud-Dateien. Jedes Lied ist eine ChordPro-Datei in einem Ordner, der nach seinem Interpreten benannt ist; die Setlists liegen daneben in Setlists.json.</string>
+    <string name="cloud_use_folder">Diesen Ordner verwenden</string>
+    <string name="cloud_sign_out">Abmelden</string>
+    <string name="cloud_sign_out_armed">Abmelden — noch einmal tippen</string>
+    <!-- The phone's one Nextcloud account, the one Home (the launcher) holds -->
+    <string name="home_account_use">Das Nextcloud-Konto des Telefons verwenden</string>
+    <!-- "ada on cloud.example.org, from Home." The server without https:// -->
+    <string name="home_account_in_use">%1$s auf %2$s, von Home.</string>
+    <string name="home_account_stop">Nicht mehr verwenden</string>
+    <!-- %1$s is home_account_kept -->
+    <string name="home_account_signed_out">Home ist von Nextcloud abgemeldet, also diese App ebenfalls. Deine %1$s bleiben auf dem Telefon.</string>
+    <string name="home_account_kept">Lieder und Setlists</string>
+    <!-- After the title of the phone's copy of a song changed both here and in Nextcloud since
+         the last sync: both are kept, the phone's as "Lantern Road (phone)" -->
+    <string name="phone_copy_suffix">\u0020(Telefon)</string>
+
+    <!-- ============================================================ -->
+    <!-- About -->
+
+    <string name="about_title">Songbook %1$s</string>
+    <string name="about_what">Akkorde, Texte und Tabulaturen, auf diesem Telefon aufbewahrt, um ohne Verbindung daraus zu spielen. Es geht nur online, um die Seite eines Lieds zu lesen, die du ihm schickst (dabei wird nur das Blatt behalten und sonst nichts), und um mit deiner eigenen Nextcloud zu synchronisieren, wenn du dich bei einer anmeldest.</string>
+    <string name="about_privacy_head">Datenschutz</string>
+    <string name="about_privacy">Deine Lieder bleiben auf diesem Telefon. Die App sammelt nichts über dich und hat keine Werbung und keine Analyse. Sie geht nur online, um die Seite eines Lieds zu lesen, deren Adresse du ihr geschickt hast: eine Seite, keine Bilder oder Skripte, nur über https, und sie sagt offen, dass sie diese App ist; und, sobald du dich bei deiner eigenen Nextcloud anmeldest, um deine Lieder mit ihr zu synchronisieren. Bis dahin verlässt ein Blatt, das du hier eintippst, einfügst oder teilst, nie das Telefon. Das Nextcloud-App-Passwort wird auf dem Telefon aufbewahrt, versiegelt mit einem Schlüssel, der es nicht verlassen kann; du kannst es auf dem Server widerrufen. Dateien, die du speicherst, gehen nur dorthin, wo du sie speichern möchtest. Drucken übergibt das eine Lied an den Druckbildschirm des Telefons, und von dort geht es an den Drucker oder die Datei, die du auswählst. „Lamas füttern“ in Über öffnet eine Spendenseite (square.link) in deinem Browser, nur wenn du sie drückst. Die App sendet dorthin nichts; wenn du spendest, wird die Zahlung auf dieser Seite von Square abgewickelt, nicht von dieser App.</string>
+    <string name="about_terms_head">Bedingungen</string>
+    <string name="about_terms">Diese App ist freie Software unter der GNU General Public License, ausschließlich Version 3. Sie kommt ohne Gewähr: Nutzung auf eigene Gefahr. Die Seite eines Lieds wird nur für deinen eigenen Gebrauch gespeichert; das Lied bleibt Sache seiner Verfasser und das Blatt Sache der Person, die es ausgeschrieben hat. Eine Spende über „Lamas füttern“ ist freiwillig und schaltet nichts frei: Die App ist mit und ohne dieselbe.</string>
+    <string name="about_no_browser_address">Kein Browser installiert. Die Adresse ist %1$s.</string>
+    <string name="about_licence">GNU General Public License v3</string>
+    <string name="about_icons">Symbole aus Material Symbols, Apache 2.0</string>
+    <string name="about_feed_the_llamas">Lamas füttern</string>
+    <string name="about_close">Schließen</string>
+    <!-- About drawers -->
+    <string name="about_open_drawer">%1$s öffnen</string>
+    <string name="about_close_drawer">%1$s schließen</string>
+    <string name="about_contact_head">Kontakt</string>
+    <string name="about_links_head">Links</string>
+    <!-- Licenses: a drawer in About -->
+    <string name="licences_title">Lizenzen</string>
+    <string name="licences_source_head">Quellcode</string>
+    <string name="licences_no_text">%s braucht hier keinen Lizenztext.</string>
+    <string name="licences_source">Quelle: %1$s</string>
+    <string name="licences_licence">Songbook ist freie Software unter der GNU General Public License, ausschließlich Version 3. Urheberrecht wander wildwood.</string>
+    <string name="licences_back">Zurück</string>
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (Volltext)</string>
+    <string name="licences_full_apache">Apache License 2.0 (Volltext)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (Volltext)</string>
+    <string name="licences_full_mpl">Mozilla Public License 2.0 (Volltext)</string>
+    <!-- shared-about: contact row + privacy section (edit in /opt/projects/shared-about) -->
+    <string name="about_write_to">Schreib an %1$s</string>
+    <string name="about_no_mail_app">Keine E-Mail-App installiert. Die Adresse ist %1$s.</string>
+    <string name="privacy_who_title">Wer wir sind</string>
+    <string name="privacy_who">Diese App wird gemacht von wander wildwood, einer unabhängigen Entwicklerin: eine Person, kein Unternehmen. Damit ist wander wildwood verantwortlich für alles, was die App selbst verarbeitet, und das ist sehr wenig. Was du eingibst, bleibt auf diesem Telefon, solange du es nicht selbst irgendwohin sendest. Nach außen gehen nur die eigenen Anfragen der App: eine Anfrage für die eine Liedseite, deren Adresse du ihr gibst, an jene Seite, ohne irgendetwas über dich oder deine Lieder; und, sobald du dich bei deiner eigenen Nextcloud anmeldest, deine Lieder und ihre Synchronisierungsanfragen, allein an jenen Server. Bei der Entwicklerin kommt nichts an.</string>
+    <string name="privacy_contact_title">Wie du uns erreichst</string>
+    <string name="privacy_contact">Schreib an email@wanderthe.dev, wegen deiner Daten oder wegen allem anderen.</string>
+    <string name="privacy_rights_title">Deine Rechte</string>
+    <string name="privacy_rights">Nach der DSGVO kannst du Auskunft über die zu dir gespeicherten Daten verlangen, ihre Berichtigung oder Löschung, die Einschränkung der Verarbeitung oder Widerspruch dagegen, eine Kopie mitnehmen, eine Einwilligung widerrufen und dich bei einer Datenschutzaufsicht beschweren. Da die App alles nur auf deinem Telefon speichert, kannst du das meiste selbst tun: ein Lied in der App löschen, in den Einstellungen alle Lieder in eine Datei speichern, dich von Nextcloud abmelden, die App-Daten in den Android-Einstellungen löschen oder die App deinstallieren. Was die Seiten empfangen, die du sie lesen lässt, regeln deren eigene Datenschutzerklärungen. Ein eigener Server gehört dir: Was er aufbewahrt, liegt bei dir.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App liefert der Entwicklerin keine personenbezogenen Daten, daher braucht sie dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und deinen eigenen Gebrauch. Wenn sie einen Dienst oder einen Server kontaktiert, tut sie das, um eine von dir genutzte Funktion bereitzustellen (Artikel 6 Absatz 1 Buchstabe b DSGVO).</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die App-Daten in den Android-Einstellungen löschst oder die App deinstallierst. Was außerhalb der App gespeichert, geteilt oder synchronisiert wurde, bleibt dort, bis es dort entfernt wird. Wie lange ein Dienst oder ein Server eine Anfrage aufbewahrt, bestimmt, wer ihn betreibt.</string>
+    <string name="privacy_home">Wenn Home, der Launcher der Autorin, auf dem Telefon ist, folgt die App dessen Dunkelmodus-Schalter. Sie fragt Home nur, ob der Dunkelmodus an ist, und die Antwort bleibt auf dem Telefon.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
+    <!-- /shared-about -->
+    <string name="settings_dark">Dunkelmodus</string>
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+    <string name="selection_more">Mehr</string>
+    <!-- KeepRunning: the notification that stands while work goes on after the app is left -->
+    <string name="keep_channel">Lieder werden gelesen</string>
+    <string name="keep_text">Eine Liste von Liedern wird gelesen</string>
+</resources>
